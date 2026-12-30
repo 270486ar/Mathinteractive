@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClassMiss.in - Subtraction Activity</title>
+<style>
+:root {
+  --blue:#1d4ed8;
+  --dark:#153eaa;
+  --green:#16a34a;
+  --red:#dc2626;
+  --bg:#eff6ff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:#1e293b;
+}
+header {
+  background:var(--blue);
+  color:white;
+  text-align:center;
+  padding:16px;
+}
+header h1 {margin:0;font-size:25px}
+header p {margin:6px 0 0;font-size:14px}
+.container {
+  max-width:750px;
+  margin:20px auto;
+  padding:15px;
+}
+.panel {
+  background:white;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 3px 12px #00000012;
+  margin-bottom:15px;
+  text-align:center;
+}
+.info {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  font-weight:bold;
+  color:var(--dark);
+}
+.question {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin:22px auto;
+  font-size:clamp(34px,8vw,52px);
+  font-weight:bold;
+}
+.sum {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  min-width:180px;
+}
+.number-row {
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
+  width:100%;
+  padding:5px 0;
+}
+.sign {
+  width:30px;
+  text-align:center;
+  color:var(--blue);
+}
+.digits {
+  width:43px;
+  height:52px;
+  text-align:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.answer-row {
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  margin:18px auto;
+}
+.slot {
+  width:58px;
+  height:65px;
+  border:3px dashed #94a3b8;
+  border-radius:10px;
+  background:#f8fafc;
+  font-size:30px;
+  font-weight:bold;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.slot.filled {
+  border-style:solid;
+  border-color:var(--blue);
+  background:#dbeafe;
+}
+.slot.correct {
+  border-color:var(--green);
+  background:#dcfce7;
+}
+.slot.wrong {
+  border-color:var(--red);
+  background:#fee2e2;
+}
+.place-labels {
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  color:#64748b;
+  font-size:12px;
+  font-weight:bold;
+}
+.place-labels span {
+  width:58px;
+}
+.bank-title {
+  font-weight:bold;
+  margin-bottom:12px;
+}
+.bank {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+.digit {
+  width:49px;
+  height:49px;
+  background:var(--blue);
+  color:white;
+  font-size:23px;
+  font-weight:bold;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:grab;
+  user-select:none;
+  touch-action:manipulation;
+}
+.digit:active {transform:scale(.95)}
+.digit.selected {
+  background:#f59e0b;
+  color:#111827;
+  outline:3px solid #fcd34d;
+}
+.buttons {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+button {
+  border:0;
+  padding:12px 22px;
+  border-radius:9px;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.submit {background:var(--green)}
+.reset {background:#64748b}
+.next {background:var(--blue)}
+button:active {transform:scale(.97)}
+#feedback {
+  font-size:18px;
+  font-weight:bold;
+  min-height:28px;
+  margin-top:14px;
+}
+.instructions {
+  font-size:14px;
+  color:#475569;
+  line-height:1.6;
+}
+@media(max-width:450px) {
+  .container {padding:10px}
+  .panel {padding:14px}
+  .slot {width:48px;height:57px}
+  .place-labels span {width:48px}
+  .digit {width:43px;height:45px}
+  .digits {width:37px}
+  .question {gap:5px}
+  .sum {min-width:155px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ClassMiss.in</h1>
+  <p>Interactive Subtraction Activity</p>
+</header>
+
+<div class="container">
+
+  <div class="panel">
+    <div class="info">
+      <span id="questionNo">Question: 1</span>
+      <span id="score">Score: 0</span>
+    </div>
+    <p class="instructions">
+      Solve the subtraction. Drag or click the correct digits
+      and place them in the answer boxes.
+    </p>
+  </div>
+
+  <div class="panel">
+    <div class="question">
+      <div class="sum">
+        <div class="number-row">
+          <span class="sign"></span>
+          <span class="digits" id="topNumber"></span>
+        </div>
+        <div class="number-row">
+          <span class="sign">−</span>
+          <span class="digits" id="bottomNumber"></span>
+        </div>
+        <div style="border-top:4px solid #334155;width:100%;margin-top:5px"></div>
+      </div>
+    </div>
+
+    <div class="place-labels" id="placeLabels"></div>
+    <div class="answer-row" id="answerSlots"></div>
+
+    <div id="feedback"></div>
+  </div>
+
+  <div class="panel">
+    <div class="bank-title">Choose your answer digits (0–9)</div>
+    <div class="bank" id="digitBank"></div>
+
+    <div class="buttons">
+      <button class="submit" onclick="checkAnswer()">Submit</button>
+      <button class="reset" onclick="resetAnswer()">Reset</button>
+      <button class="next" onclick="newQuestion()">Next</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let firstNumber = 0;
+let secondNumber = 0;
+let answer = 0;
+let score = 0;
+let questionCount = 1;
+let selectedDigit = null;
+let slots = [];
+let locked = false;
+
+function randomNumber(min,max) {
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function newQuestion() {
+  locked = false;
+  selectedDigit = null;
+
+  // Two-digit subtraction with a non-negative answer.
+  firstNumber = randomNumber(20,99);
+  secondNumber = randomNumber(10,firstNumber);
+
+  answer = firstNumber-secondNumber;
+
+  document.getElementById("topNumber").textContent = firstNumber;
+  document.getElementById("bottomNumber").textContent = secondNumber;
+
+  const digits = String(answer).split("");
+  slots = Array(digits.length).fill("");
+
+  document.getElementById("placeLabels").innerHTML =
+    digits.map((_,i) => {
+      const labels = digits.length === 3
+        ? ["Hundreds","Tens","Ones"]
+        : digits.length === 2
+          ? ["Tens","Ones"]
+          : ["Ones"];
+      return `<span>${labels[i]}</span>`;
+    }).join("");
+
+  renderSlots();
+  renderBank();
+
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("questionNo").textContent =
+    "Question: " + questionCount;
+  document.getElementById("score").textContent =
+    "Score: " + score;
+}
+
+function renderSlots() {
+  const area = document.getElementById("answerSlots");
+  area.innerHTML = "";
+
+  slots.forEach((value,index) => {
+    const slot = document.createElement("div");
+    slot.className = "slot" + (value !== "" ? " filled" : "");
+    slot.textContent = value;
+    slot.dataset.index = index;
+
+    slot.addEventListener("click", () => {
+      if (locked) return;
+
+      if (selectedDigit !== null) {
+        slots[index] = selectedDigit;
+        selectedDigit = null;
+        renderSlots();
+        renderBank();
+      } else if (slots[index] !== "") {
+        slots[index] = "";
+        renderSlots();
+      }
+    });
+
+    slot.addEventListener("dragover", event => {
+      event.preventDefault();
+    });
+
+    slot.addEventListener("drop", event => {
+      event.preventDefault();
+      if (locked) return;
+      const digit = event.dataTransfer.getData("text/plain");
+      if (/^[0-9]$/.test(digit)) {
+        slots[index] = digit;
+        renderSlots();
+        renderBank();
+      }
+    });
+
+    area.appendChild(slot);
+  });
+}
+
+function renderBank() {
+  const bank = document.getElementById("digitBank");
+  bank.innerHTML = "";
+
+  for (let i=0;i<=9;i++) {
+    const digit = document.createElement("div");
+    digit.className = "digit" +
+      (selectedDigit === String(i) ? " selected" : "");
+    digit.textContent = i;
+    digit.draggable = true;
+
+    digit.addEventListener("click", () => {
+      if (locked) return;
+      selectedDigit = String(i);
+      renderBank();
+    });
+
+    digit.addEventListener("dragstart", event => {
+      if (locked) {
+        event.preventDefault();
+        return;
+      }
+      event.dataTransfer.setData("text/plain", String(i));
+    });
+
+    bank.appendChild(digit);
+  }
+}
+
+function checkAnswer() {
+  if (locked) return;
+
+  const feedback = document.getElementById("feedback");
+
+  if (slots.some(value => value === "")) {
+    feedback.style.color = "#d97706";
+    feedback.textContent = "Please fill all answer boxes!";
+    return;
+  }
+
+  const entered = Number(slots.join(""));
+
+  if (entered === answer) {
+    feedback.style.color = "#16a34a";
+    feedback.textContent = "Excellent! Correct Answer!";
+    score++;
+    locked = true;
+
+    document.getElementById("score").textContent =
+      "Score: " + score;
+
+    document.querySelectorAll(".slot").forEach(slot => {
+      slot.classList.add("correct");
+    });
+  } else {
+    feedback.style.color = "#dc2626";
+    feedback.textContent = "Not correct. Try again!";
+    document.querySelectorAll(".slot").forEach(slot => {
+      slot.classList.add("wrong");
+    });
+    setTimeout(() => {
+      document.querySelectorAll(".slot").forEach(slot => {
+        slot.classList.remove("wrong");
+      });
+    },700);
+  }
+}
+
+function resetAnswer() {
+  if (locked) return;
+  slots = Array(slots.length).fill("");
+  selectedDigit = null;
+  renderSlots();
+  renderBank();
+  document.getElementById("feedback").textContent = "";
+}
+
+function newQuestionAndCount() {
+  questionCount++;
+  newQuestion();
+}
+
+// Next button moves to a fresh question.
+function nextQuestion() {
+  questionCount++;
+  newQuestion();
+}
+
+document.querySelector(".next").onclick = nextQuestion;
+
+newQuestion();
+</script>
+
+</body>
+</html>
