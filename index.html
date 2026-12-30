@@ -1,928 +1,162 @@
+
 <!DOCTYPE html>
-<html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ClassMiss.in – Interactive Multiplication Activity</title>
-  <style>
-    :root {
-      --royal: #1d4ed8;
-      --royal-dark: #1e3a8a;
-      --royal-light: #eff6ff;
-      --accent: #f59e0b;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --radius: 16px;
-      --shadow: 0 10px 25px -5px rgba(29, 78, 216, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
-    }
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathinteractive | ClassMiss.in</title>
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+<style>
+* { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 50%, #e0e7ff 100%);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 135px;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5ff;
+  color: #172554;
+}
 
-    header {
-      background: linear-gradient(135deg, var(--royal-dark), var(--royal));
-      color: white;
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.25);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
+header {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
 
-    .brand { display: flex; align-items: center; gap: 12px; }
+header h1 {
+  margin: 0;
+  font-size: 32px;
+}
 
-    .brand-badge {
-      background: white;
-      color: var(--royal);
-      font-weight: 900;
-      font-size: 1.25rem;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-    }
+header p {
+  margin: 10px 0 0;
+  font-size: 15px;
+}
 
-    .brand-title { font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
-    .brand-sub { font-size: 0.8rem; opacity: 0.9; }
+.container {
+  max-width: 950px;
+  margin: auto;
+  padding: 25px 15px;
+}
 
-    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+h2 {
+  text-align: center;
+  margin-bottom: 22px;
+  font-size: 23px;
+}
 
-    .toggle-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
+.activities {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
 
-    .toggle-wrap input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+.activity {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  padding: 24px 10px;
+  border-radius: 16px;
+  background: white;
+  border: 2px solid #dbeafe;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: 0.2s;
+}
 
-    .container { max-width: 1040px; margin: 20px auto; padding: 0 16px; }
+.activity:hover {
+  transform: translateY(-4px);
+  border-color: #2563eb;
+  box-shadow: 0 7px 18px rgba(37,99,235,0.15);
+}
 
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      border: 1px solid #e2e8f0;
-      margin-bottom: 18px;
-    }
+.activity .emoji {
+  font-size: 42px;
+  display: block;
+  margin-bottom: 12px;
+}
 
-    .instructions-banner {
-      background: var(--royal-light);
-      border-left: 5px solid var(--royal);
-      padding: 12px 16px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+.activity h3 {
+  margin: 0;
+  color: #1d4ed8;
+  font-size: 19px;
+}
 
-    .instructions-banner h1 { margin: 0 0 4px 0; font-size: 1.25rem; color: var(--royal-dark); }
-    .instructions-banner p { margin: 0; font-size: 0.92rem; color: #334155; }
+.activity p {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 0;
+}
 
-    .level-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+footer {
+  text-align: center;
+  padding: 22px 10px;
+  color: #64748b;
+  font-size: 13px;
+}
 
-    .level-btn {
-      border: 2px solid var(--border);
-      background: white;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .level-btn:hover { border-color: var(--royal); color: var(--royal); }
-    .level-btn.active { background: var(--royal); border-color: var(--royal); color: white; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3); }
-
-    .progress-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-weight: 700;
-      color: var(--royal-dark);
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .badge {
-      background: #dbeafe;
-      color: var(--royal-dark);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 800;
-    }
-
-    .math-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 8px; overflow-x: auto; }
-
-    .calc-grid {
-      display: inline-grid;
-      gap: 8px;
-      align-items: center;
-      justify-items: center;
-      font-family: 'Courier New', Courier, monospace;
-      font-weight: 800;
-      padding: 16px 22px;
-      background: #f8fafc;
-      border: 2px dashed #94a3b8;
-      border-radius: 16px;
-    }
-
-    .pv-header {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--royal-dark);
-      background: #dbeafe;
-      padding: 4px 6px;
-      border-radius: 6px;
-      width: 60px;
-      text-align: center;
-    }
-
-    .carry-cell {
-      width: 60px;
-      height: 30px;
-      font-size: 1rem;
-      color: #b45309;
-      background: #fef3c7;
-      border: 1px dashed #f59e0b;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.25s;
-    }
-
-    .carry-cell.show { opacity: 1; }
-
-    .num-cell { width: 60px; height: 54px; font-size: 2.1rem; display: flex; align-items: center; justify-content: center; border-radius: 10px; }
-    .num-cell.op { color: var(--royal); font-size: 1.9rem; }
-
-    .row-tag {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--muted);
-      justify-self: end;
-      padding-right: 6px;
-      white-space: nowrap;
-      text-align: right;
-    }
-
-    .row-tag.partial-tag { color: #0369a1; background: #e0f2fe; padding: 3px 7px; border-radius: 6px; font-size: 0.72rem; }
-    .divider-line { height: 4px; background: var(--royal-dark); border-radius: 2px; width: 100%; }
-
-    .drop-box {
-      width: 60px;
-      height: 60px;
-      border: 3px solid #94a3b8;
-      border-radius: 12px;
-      background: white;
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--royal-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.15s ease;
-    }
-
-    .drop-box.partial-box { border-color: #38bdf8; background: #f0f9ff; height: 56px; font-size: 1.85rem; }
-    .drop-box.empty-hint::after { content: attr(data-hint); font-size: 1.1rem; color: #cbd5e1; font-weight: 700; }
-    .drop-box.filled { border-color: var(--royal); background: #eff6ff; color: var(--royal-dark); }
-    .drop-box.drag-over { border-color: var(--accent); background: #fef3c7; transform: scale(1.08); }
-    .drop-box.target-active { border-color: var(--royal); background: #dbeafe; box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.25); animation: pulseBox 1.3s infinite ease-in-out; }
-
-    @keyframes pulseBox {
-      0%, 100% { box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2); }
-      50% { box-shadow: 0 0 0 7px rgba(29, 78, 216, 0.35); }
-    }
-
-    .drop-box.correct { border-color: var(--success); background: var(--success-bg); color: #166534; }
-    .drop-box.incorrect { border-color: var(--danger); background: var(--danger-bg); color: #991b1b; }
-
-    .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 11px 18px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.1s, opacity 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn:active { transform: scale(0.97); }
-    .btn-primary { background: var(--royal); color: white; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25); }
-    .btn-success { background: var(--success); color: white; }
-    .btn-warning { background: var(--accent); color: #1e293b; }
-    .btn-danger { background: var(--danger); color: white; }
-    .btn-outline { background: white; border: 2px solid var(--border); color: var(--text); }
-
-    .feedback { margin-top: 16px; padding: 14px 18px; border-radius: 12px; font-weight: 700; display: none; }
-    .feedback.show { display: block; }
-    .feedback.correct { background: var(--success-bg); color: #166534; border: 2px solid var(--success); }
-    .feedback.incorrect { background: var(--danger-bg); color: #991b1b; border: 2px solid var(--danger); }
-
-    .steps-box { margin-top: 14px; background: #fffbeb; border: 2px solid #fcd34d; border-radius: 12px; padding: 14px 18px; display: none; }
-    .steps-box.show { display: block; }
-    .steps-box h3 { margin: 0 0 8px 0; color: #92400e; font-size: 1rem; }
-    .steps-box ol { margin: 0; padding-left: 20px; color: #451a03; line-height: 1.65; }
-
-    .floating-bank {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 3px solid var(--royal);
-      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.14);
-      padding: 10px 12px 14px;
-      z-index: 50;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .bank-hint { font-size: 0.78rem; font-weight: 700; color: var(--royal-dark); text-align: center; }
-    .bank-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 780px; }
-
-    .digit-tile {
-      width: 52px;
-      height: 54px;
-      border-radius: 12px;
-      font-size: 1.65rem;
-      font-weight: 900;
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2), 0 6px 12px rgba(0, 0, 0, 0.12);
-      transition: transform 0.12s ease;
-    }
-
-    .digit-tile:active { cursor: grabbing; transform: scale(0.94); }
-    .d0 { background: #475569; } .d1 { background: #2563eb; } .d2 { background: #16a34a; }
-    .d3 { background: #ea580c; } .d4 { background: #9333ea; } .d5 { background: #db2777; }
-    .d6 { background: #0891b2; } .d7 { background: #ca8a04; } .d8 { background: #dc2626; }
-    .d9 { background: #0d9488; }
-
-    .drag-ghost {
-      position: fixed;
-      width: 58px;
-      height: 60px;
-      border-radius: 12px;
-      font-size: 1.8rem;
-      font-weight: 900;
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%) scale(1.12);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
-    }
-
-    .hidden { display: none !important; }
-    .teacher-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 16px; }
-    label.field-label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--royal-dark); margin-bottom: 4px; }
-    input[type="text"], input[type="number"], select { width: 100%; padding: 9px 12px; border: 2px solid var(--border); border-radius: 10px; font-size: 0.95rem; font-family: inherit; }
-
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-    th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
-    th { background: var(--royal-light); color: var(--royal-dark); }
-
-    .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }
-    .stat-card { background: var(--royal-light); border: 2px solid #bfdbfe; border-radius: 12px; padding: 12px; text-align: center; }
-    .stat-val { font-size: 1.7rem; font-weight: 900; color: var(--royal-dark); }
-    .stat-lbl { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
-
-    @media (max-width: 600px) {
-      .num-cell, .drop-box, .pv-header, .carry-cell { width: 44px; }
-      .num-cell { height: 46px; font-size: 1.65rem; }
-      .drop-box { height: 50px; font-size: 1.55rem; }
-      .drop-box.partial-box { height: 46px; font-size: 1.45rem; }
-      .digit-tile { width: 40px; height: 44px; font-size: 1.35rem; }
-      .bank-tiles { gap: 5px; }
-      .row-tag { font-size: 0.65rem; }
-    }
-  </style>
+@media (min-width: 650px) {
+  .activities {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+</style>
 </head>
+
 <body>
 
 <header>
-  <div class="brand">
-    <div class="brand-badge">×</div>
-    <div>
-      <div class="brand-title">ClassMiss.in</div>
-      <div class="brand-sub">Interactive Multiplication Activity</div>
-    </div>
-  </div>
-  
+  <h1>🧮 Mathinteractive</h1>
+  <p>Learn Maths • Play • Practise • Improve</p>
+  <p>Interactive Learning by ClassMiss.in</p>
 </header>
 
-<div class="container">
-  <div id="studentView" class="">
-    <div class="card">
-      <div class="instructions-banner">
-        <div>
-          <h1 id="displayTitle">Multiplication with Place Value</h1>
-          <p id="displayInstructions">Drag digits (0–9) or click them to fill each partial product and the final answer from Ones → Tens → Hundreds → Thousands.</p>
-        </div>
-        <span class="badge" id="scoreBadge">Score: 0</span>
-      </div>
+<main class="container">
+  <h2>Choose Your Maths Activity</h2>
 
-      <div class="level-bar" id="levelBar">
-        <button class="level-btn active" data-level="all">All Levels</button>
-        <button class="level-btn" data-level="1">Level 1 – Basic</button>
-        <button class="level-btn" data-level="2">Level 2 – Carrying</button>
-        <button class="level-btn" data-level="3">Level 3 – Advanced</button>
-      </div>
+  <div class="activities">
 
-      <div class="progress-row">
-        <span id="questionCounter">Question 1 of 15</span>
-        <span class="badge" id="questionLevelBadge">Level 1</span>
-      </div>
+    <a class="activity" href="addition.html">
+      <span class="emoji">➕</span>
+      <h3>Addition</h3>
+      <p>Learn to add numbers</p>
+    </a>
 
-      <div class="math-stage">
-        <div id="calcGrid" class="calc-grid" style="grid-template-columns: minmax(72px, auto) repeat(1, auto);"></div>
-      </div>
+    <a class="activity" href="subtraction.html">
+      <span class="emoji">➖</span>
+      <h3>Subtraction</h3>
+      <p>Practise subtraction</p>
+    </a>
 
-      <div class="controls">
-        <button class="btn btn-primary" id="submitBtn">Submit Answer</button>
-        <button class="btn btn-outline" id="resetAnswerBtn">Reset Answer</button>
-        <button class="btn btn-warning" id="showStepsBtn">Show Steps</button>
-        <button class="btn btn-success hidden" id="nextBtn">Next Question →</button>
-        <button class="btn btn-outline" id="restartBtn">Restart</button>
-        <button class="btn btn-outline" id="resetMasterBtn">Reset to Master</button>
-      </div>
+    <a class="activity" href="multiplication.html">
+      <span class="emoji">✖️</span>
+      <h3>Multiplication</h3>
+      <p>Master multiplication</p>
+    </a>
 
-      <div id="feedbackBox" class="feedback"></div>
-      <div id="stepsBox" class="steps-box">
-        <h3>Step-by-Step Solution</h3>
-        <ol id="stepsList"></ol>
-      </div>
-    </div>
+    <a class="activity" href="division.html">
+      <span class="emoji">➗</span>
+      <h3>Division</h3>
+      <p>Learn division step by step</p>
+    </a>
 
-    <div id="resultsCard" class="card hidden">
-      <h2 style="margin-top:0; color:var(--royal-dark);">Activity Results</h2>
-      <div class="results-grid" id="resultsSummary"></div>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Question</th>
-              <th>Your Final Answer</th>
-              <th>Correct Answer</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="resultsTableBody"></tbody>
-        </table>
-      </div>
-      <div class="controls" style="margin-top:16px;">
-        <button class="btn btn-primary" id="tryAgainBtn">Try Again</button>
-      </div>
-    </div>
+    <a class="activity" href="fractions.html">
+      <span class="emoji">🍕</span>
+      <h3>Fractions</h3>
+      <p>Understand fractions visually</p>
+    </a>
+
+    <a class="activity" href="measurement.html">
+      <span class="emoji">📏</span>
+      <h3>Measurements</h3>
+      <p>Length, weight, volume and money</p>
+    </a>
+
   </div>
+</main>
 
-  <!-- TEACHER VIEW (stripped from exported student-only master HTML) -->
-  
-</div>
+<footer>
+  © ClassMiss.in | Making Maths Interactive
+</footer>
 
-<!-- FLOATING NUMBER BANK -->
-<div class="floating-bank" id="floatingBank">
-  <div class="bank-hint">Drag a tile OR click any digit to fill the highlighted box (Ones → Tens → Hundreds → Thousands)</div>
-  <div class="bank-tiles" id="bankTiles"></div>
-</div>
-
-<script id="appScript">
-  const CONFIG_KEY = 'classmiss_mult_config_v3';
-  const RESULTS_KEY = 'classmiss_mult_results_v3';
-  const TEACHER_PIN = '1234';
-  const PLACE_NAMES = ['Ones', 'Tens', 'Hundreds', 'Thousands', 'Ten Th', 'Lakhs', 'Ten Lakhs', 'Crores'];
-
-  const MASTER_CONFIG = {"title":"Multiplication with Place Value","instructions":"Drag digits (0–9) or click them to fill each partial product and the final answer from Ones → Tens → Hundreds → Thousands.","showCarrying":true,"showSteps":true,"questions":[{"a":2,"b":3,"level":1},{"a":4,"b":2,"level":1},{"a":5,"b":3,"level":1},{"a":6,"b":4,"level":1},{"a":7,"b":5,"level":1},{"a":8,"b":7,"level":2},{"a":9,"b":6,"level":2},{"a":23,"b":3,"level":2},{"a":25,"b":4,"level":2},{"a":48,"b":2,"level":2},{"a":12,"b":13,"level":3},{"a":15,"b":12,"level":3},{"a":23,"b":14,"level":3},{"a":125,"b":3,"level":3},{"a":234,"b":4,"level":3}]};
-
-  let config = loadConfig();
-  let selectedQuestionIndices = new Set(config.questions.map((_, i) => i));
-  let activeLevel = 'all';
-  let filteredQuestions = [];
-  let currentIndex = 0;
-  let score = 0;
-  let attempts = [];
-  let selectedBoxId = null;
-  let isSubmitted = false;
-  let currentRowOrder = [];
-
-  function loadConfig() {
-    try {
-      const saved = localStorage.getItem(CONFIG_KEY);
-      if (saved) return JSON.parse(saved);
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(MASTER_CONFIG));
-  }
-
-  function saveConfig() {
-    localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
-  }
-
-  function saveResult(record) {
-    try {
-      const all = JSON.parse(localStorage.getItem(RESULTS_KEY) || '[]');
-      all.push({ ...record, timestamp: new Date().toISOString() });
-      localStorage.setItem(RESULTS_KEY, JSON.stringify(all));
-    } catch (e) {}
-  }
-
-  function resetToMaster(confirmFirst = true) {
-    if (confirmFirst && !confirm('Reset activity back to master questions and clear saved student scores?')) return;
-    localStorage.setItem(CONFIG_KEY, JSON.stringify(MASTER_CONFIG));
-    localStorage.removeItem(RESULTS_KEY);
-    config = JSON.parse(JSON.stringify(MASTER_CONFIG));
-    selectedQuestionIndices = new Set(config.questions.map((_, i) => i));
-    if (document.getElementById('tTitle')) {
-      syncTeacherForm();
-      renderTeacherQuestions();
-    }
-    applyLevelFilter('all');
-  }
-
-  function renderBankTiles() {
-    const bankTilesEl = document.getElementById('bankTiles');
-    if (!bankTilesEl) return;
-    bankTilesEl.innerHTML = '';
-    for (let d = 0; d <= 9; d++) {
-      const tile = document.createElement('div');
-      tile.className = `digit-tile d${d}`;
-      tile.textContent = d;
-      tile.dataset.digit = String(d);
-      setupTilePointer(tile);
-      bankTilesEl.appendChild(tile);
-    }
-  }
-
-  renderBankTiles();
-
-  function setupTilePointer(tile) {
-    tile.addEventListener('pointerdown', (e) => {
-      const teacherView = document.getElementById('teacherView');
-      if (isSubmitted || (teacherView && !teacherView.classList.contains('hidden'))) return;
-      const digit = tile.dataset.digit;
-      const startX = e.clientX;
-      const startY = e.clientY;
-      let dragged = false;
-      let ghost = null;
-      tile.setPointerCapture(e.pointerId);
-
-      const onMove = (ev) => {
-        if (Math.hypot(ev.clientX - startX, ev.clientY - startY) > 6) {
-          dragged = true;
-          if (!ghost) {
-            ghost = document.createElement('div');
-            ghost.className = `drag-ghost d${digit}`;
-            ghost.textContent = digit;
-            document.body.appendChild(ghost);
-          }
-          ghost.style.left = ev.clientX + 'px';
-          ghost.style.top = ev.clientY + 'px';
-          document.querySelectorAll('.drop-box').forEach(b => b.classList.remove('drag-over'));
-          const elUnder = document.elementFromPoint(ev.clientX, ev.clientY);
-          const box = elUnder ? elUnder.closest('.drop-box') : null;
-          if (box) box.classList.add('drag-over');
-        }
-      };
-
-      const onUp = (ev) => {
-        tile.removeEventListener('pointermove', onMove);
-        tile.removeEventListener('pointerup', onUp);
-        tile.removeEventListener('pointercancel', onUp);
-        document.querySelectorAll('.drop-box').forEach(b => b.classList.remove('drag-over'));
-        if (dragged) {
-          const elUnder = document.elementFromPoint(ev.clientX, ev.clientY);
-          const box = elUnder ? elUnder.closest('.drop-box') : null;
-          if (box) { setBoxDigit(box, digit); moveFocusNext(box); }
-          if (ghost) ghost.remove();
-        } else {
-          autoPlaceDigit(digit);
-        }
-      };
-
-      tile.addEventListener('pointermove', onMove);
-      tile.addEventListener('pointerup', onUp);
-      tile.addEventListener('pointercancel', onUp);
-    });
-  }
-
-  function getRowBoxes(rowId) {
-    return Array.from(document.querySelectorAll(`.drop-box[data-row="${rowId}"]`))
-      .sort((a, b) => Number(a.dataset.place) - Number(b.dataset.place));
-  }
-
-  function getAllOrderedBoxes() {
-    let all = [];
-    currentRowOrder.forEach(r => { all = all.concat(getRowBoxes(r)); });
-    return all;
-  }
-
-  function autoPlaceDigit(digit) {
-    const allBoxes = getAllOrderedBoxes();
-    if (!allBoxes.length) return;
-    let target = selectedBoxId ? document.getElementById(selectedBoxId) : null;
-    if (!target || !target.classList.contains('drop-box')) target = allBoxes.find(b => !b.dataset.value);
-    if (!target) target = allBoxes[allBoxes.length - 1];
-    setBoxDigit(target, digit);
-    moveFocusNext(target);
-  }
-
-  function setBoxDigit(box, digit) {
-    box.dataset.value = digit;
-    box.textContent = digit;
-    box.classList.add('filled');
-    box.classList.remove('empty-hint', 'incorrect', 'correct');
-  }
-
-  function clearBox(box) {
-    box.dataset.value = '';
-    box.textContent = '';
-    box.classList.remove('filled', 'incorrect', 'correct');
-    box.classList.add('empty-hint');
-  }
-
-  function moveFocusNext(currentBox) {
-    const rowId = currentBox.dataset.row;
-    const sameRowEmpty = getRowBoxes(rowId).find(b => !b.dataset.value);
-    if (sameRowEmpty) { selectTargetBox(sameRowEmpty.id); return; }
-    const rIdx = currentRowOrder.indexOf(rowId);
-    for (let i = rIdx + 1; i < currentRowOrder.length; i++) {
-      const nextEmpty = getRowBoxes(currentRowOrder[i]).find(b => !b.dataset.value);
-      if (nextEmpty) { selectTargetBox(nextEmpty.id); return; }
-    }
-    const anyEmpty = getAllOrderedBoxes().find(b => !b.dataset.value);
-    selectTargetBox(anyEmpty ? anyEmpty.id : null);
-  }
-
-  function selectTargetBox(id) {
-    selectedBoxId = id;
-    document.querySelectorAll('.drop-box').forEach(b => b.classList.remove('target-active'));
-    if (id && !isSubmitted) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('target-active');
-    }
-  }
-
-  function applyLevelFilter(level) {
-    activeLevel = level;
-    document.querySelectorAll('.level-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.level === String(level)));
-    filteredQuestions = level === 'all' ? [...config.questions] : config.questions.filter(q => String(q.level) === String(level));
-    if (!filteredQuestions.length) {
-      filteredQuestions = [...config.questions];
-      activeLevel = 'all';
-      document.querySelectorAll('.level-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.level === 'all'));
-    }
-    currentIndex = 0;
-    score = 0;
-    attempts = [];
-    document.getElementById('resultsCard').classList.add('hidden');
-    document.getElementById('scoreBadge').textContent = 'Score: 0';
-    renderQuestion();
-  }
-
-  document.getElementById('levelBar').addEventListener('click', (e) => {
-    const btn = e.target.closest('.level-btn');
-    if (btn) applyLevelFilter(btn.dataset.level);
-  });
-
-  function getPartialProducts(a, b) {
-    const strB = String(b);
-    const list = [];
-    for (let i = strB.length - 1; i >= 0; i--) {
-      const digit = Number(strB[i]);
-      const shift = strB.length - 1 - i;
-      const mult = digit * Math.pow(10, shift);
-      list.push({ rowId: `p${shift}`, digit, shift, mult, value: a * mult });
-    }
-    return list;
-  }
-
-  function computeCarries(a, b) {
-    const carries = {};
-    const strA = String(a).split('').reverse();
-    const strB = String(b).split('').reverse();
-    let carry = 0;
-    for (let i = 0; i < strA.length; i++) {
-      const prod = Number(strA[i]) * Number(strB[0] || 0) + carry;
-      carry = Math.floor(prod / 10);
-      if (carry > 0) carries[i + 1] = carry;
-    }
-    return carries;
-  }
-
-  function createDropBox(rowId, placeIdx, isPartial, hint) {
-    const box = document.createElement('div');
-    box.id = `box_${rowId}_${placeIdx}`;
-    box.className = `drop-box empty-hint${isPartial ? ' partial-box' : ''}`;
-    box.dataset.row = rowId;
-    box.dataset.place = String(placeIdx);
-    box.dataset.value = '';
-    box.dataset.hint = hint;
-    box.addEventListener('click', () => {
-      if (isSubmitted) return;
-      if (box.dataset.value) { clearBox(box); selectTargetBox(box.id); }
-      else { selectTargetBox(box.id); }
-    });
-    return box;
-  }
-
-  function renderQuestion() {
-    if (!filteredQuestions.length) return;
-    isSubmitted = false;
-    const q = filteredQuestions[currentIndex];
-    const ans = q.a * q.b;
-    const strA = String(q.a);
-    const strB = String(q.b);
-    const strAns = String(ans);
-    const hasPartials = strB.length >= 2;
-    const partials = hasPartials ? getPartialProducts(q.a, q.b) : [];
-
-    let totalCols = Math.max(strA.length, strB.length, strAns.length);
-    partials.forEach(p => { totalCols = Math.max(totalCols, String(p.value).length); });
-    currentRowOrder = [...partials.map(p => p.rowId), 'final'];
-
-    document.getElementById('displayTitle').textContent = config.title;
-    document.getElementById('displayInstructions').textContent = config.instructions;
-    document.getElementById('questionCounter').textContent = `Question ${currentIndex + 1} of ${filteredQuestions.length}`;
-    document.getElementById('questionLevelBadge').textContent = `Level ${q.level || 1}`;
-    document.getElementById('feedbackBox').className = 'feedback';
-    document.getElementById('stepsBox').className = 'steps-box';
-    document.getElementById('nextBtn').classList.add('hidden');
-    document.getElementById('submitBtn').classList.remove('hidden');
-
-    const grid = document.getElementById('calcGrid');
-    grid.innerHTML = '';
-    grid.style.gridTemplateColumns = `minmax(72px, auto) repeat(${totalCols}, auto)`;
-
-    grid.appendChild(document.createElement('div'));
-    for (let c = 0; c < totalCols; c++) {
-      const placeIdx = totalCols - 1 - c;
-      const hdr = document.createElement('div');
-      hdr.className = 'pv-header';
-      hdr.textContent = PLACE_NAMES[placeIdx] || `10^${placeIdx}`;
-      grid.appendChild(hdr);
-    }
-
-    grid.appendChild(document.createElement('div'));
-    const carries = computeCarries(q.a, q.b);
-    for (let c = 0; c < totalCols; c++) {
-      const placeIdx = totalCols - 1 - c;
-      const cc = document.createElement('div');
-      cc.className = `carry-cell${config.showCarrying && carries[placeIdx] ? ' show' : ''}`;
-      cc.textContent = carries[placeIdx] ? `+${carries[placeIdx]}` : '';
-      grid.appendChild(cc);
-    }
-
-    grid.appendChild(document.createElement('div'));
-    for (let c = 0; c < totalCols; c++) {
-      const dIdx = strA.length - (totalCols - c);
-      const cell = document.createElement('div');
-      cell.className = 'num-cell';
-      cell.textContent = dIdx >= 0 ? strA[dIdx] : '';
-      grid.appendChild(cell);
-    }
-
-    const opCell = document.createElement('div');
-    opCell.className = 'num-cell op';
-    opCell.textContent = '×';
-    grid.appendChild(opCell);
-    for (let c = 0; c < totalCols; c++) {
-      const dIdx = strB.length - (totalCols - c);
-      const cell = document.createElement('div');
-      cell.className = 'num-cell';
-      cell.textContent = dIdx >= 0 ? strB[dIdx] : '';
-      grid.appendChild(cell);
-    }
-
-    const line1 = document.createElement('div');
-    line1.className = 'divider-line';
-    line1.style.gridColumn = `1 / span ${totalCols + 1}`;
-    grid.appendChild(line1);
-
-    if (hasPartials) {
-      partials.forEach((p, idx) => {
-        const tag = document.createElement('div');
-        tag.className = 'row-tag partial-tag';
-        tag.textContent = `${idx > 0 ? '+ ' : ''}${q.a} × ${p.mult}`;
-        grid.appendChild(tag);
-
-        const pLen = String(p.value).length;
-        for (let c = 0; c < totalCols; c++) {
-          const placeIdx = totalCols - 1 - c;
-          if (placeIdx < pLen) grid.appendChild(createDropBox(p.rowId, placeIdx, true, placeIdx < p.shift ? '0' : '?'));
-          else grid.appendChild(document.createElement('div'));
-        }
-      });
-
-      const line2 = document.createElement('div');
-      line2.className = 'divider-line';
-      line2.style.gridColumn = `1 / span ${totalCols + 1}`;
-      grid.appendChild(line2);
-    }
-
-    const eqCell = document.createElement('div');
-    eqCell.className = 'row-tag';
-    eqCell.style.fontSize = '1.1rem';
-    eqCell.style.color = 'var(--royal-dark)';
-    eqCell.textContent = '=';
-    grid.appendChild(eqCell);
-
-    for (let c = 0; c < totalCols; c++) {
-      const placeIdx = totalCols - 1 - c;
-      if (placeIdx < strAns.length) grid.appendChild(createDropBox('final', placeIdx, false, '?'));
-      else grid.appendChild(document.createElement('div'));
-    }
-
-    const firstBox = getAllOrderedBoxes()[0];
-    selectTargetBox(firstBox ? firstBox.id : null);
-  }
-
-  function readRowNumber(rowId) {
-    const boxes = getRowBoxes(rowId).reverse();
-    if (!boxes.length) return null;
-    const raw = boxes.map(b => b.dataset.value || '').join('');
-    return raw ? Number(raw) : null;
-  }
-
-  document.getElementById('submitBtn').addEventListener('click', () => {
-    if (isSubmitted) return;
-    const q = filteredQuestions[currentIndex];
-    const correctAns = q.a * q.b;
-    const strB = String(q.b);
-    const hasPartials = strB.length >= 2;
-    const partials = hasPartials ? getPartialProducts(q.a, q.b) : [];
-
-    let allCorrect = true;
-    const finalBoxes = getRowBoxes('final').reverse();
-    const expectedFinalStr = String(correctAns).padStart(finalBoxes.length, '0');
-    finalBoxes.forEach((box, i) => {
-      const ok = box.dataset.value === expectedFinalStr[i];
-      box.classList.add(ok ? 'correct' : 'incorrect');
-      if (!ok) allCorrect = false;
-    });
-
-    partials.forEach(p => {
-      const pBoxes = getRowBoxes(p.rowId).reverse();
-      const expectedStr = String(p.value).padStart(pBoxes.length, '0');
-      pBoxes.forEach((box, i) => {
-        const ok = box.dataset.value === expectedStr[i];
-        box.classList.add(ok ? 'correct' : 'incorrect');
-        if (!ok) allCorrect = false;
-      });
-    });
-
-    isSubmitted = true;
-    selectTargetBox(null);
-    const studentFinal = readRowNumber('final');
-
-    if (allCorrect) {
-      score += 10;
-      document.getElementById('scoreBadge').textContent = `Score: ${score}`;
-      showFeedback(true, `Great job! ${q.a} × ${q.b} = ${correctAns}.`);
-    } else {
-      showFeedback(false, `Not quite. The correct answer for ${q.a} × ${q.b} is ${correctAns}.`);
-    }
-
-    attempts.push({ question: `${q.a} × ${q.b}`, userAnswer: studentFinal ?? '—', correctAnswer: correctAns, isCorrect: allCorrect });
-    saveResult({ question: `${q.a} × ${q.b}`, userAnswer: studentFinal, correctAnswer: correctAns, isCorrect: allCorrect });
-
-    document.getElementById('submitBtn').classList.add('hidden');
-    if (currentIndex < filteredQuestions.length - 1) document.getElementById('nextBtn').classList.remove('hidden');
-    else renderResultsCard();
-  });
-
-  function showFeedback(ok, msg) {
-    const fb = document.getElementById('feedbackBox');
-    fb.textContent = msg;
-    fb.className = `feedback show ${ok ? 'correct' : 'incorrect'}`;
-  }
-
-  document.getElementById('resetAnswerBtn').addEventListener('click', () => {
-    if (isSubmitted) return;
-    getAllOrderedBoxes().forEach(clearBox);
-    const first = getAllOrderedBoxes()[0];
-    selectTargetBox(first ? first.id : null);
-  });
-
-  document.getElementById('showStepsBtn').addEventListener('click', () => {
-    if (!config.showSteps) { showFeedback(false, 'Step-by-step hints are disabled.'); return; }
-    const q = filteredQuestions[currentIndex];
-    const partials = getPartialProducts(q.a, q.b);
-    const list = document.getElementById('stepsList');
-    list.innerHTML = '';
-    partials.forEach(p => {
-      const li = document.createElement('li');
-      li.textContent = `Multiply ${q.a} by ${p.mult} (${PLACE_NAMES[p.shift] || p.shift}) = ${p.value}`;
-      list.appendChild(li);
-    });
-    const finalLi = document.createElement('li');
-    finalLi.textContent = `Total product: ${q.a} × ${q.b} = ${q.a * q.b}`;
-    list.appendChild(finalLi);
-    document.getElementById('stepsBox').classList.add('show');
-  });
-
-  document.getElementById('nextBtn').addEventListener('click', () => { currentIndex++; renderQuestion(); });
-  document.getElementById('restartBtn').addEventListener('click', () => applyLevelFilter(activeLevel));
-  document.getElementById('tryAgainBtn').addEventListener('click', () => applyLevelFilter(activeLevel));
-  document.getElementById('resetMasterBtn').addEventListener('click', () => resetToMaster(true));
-
-  function renderResultsCard() {
-    const total = attempts.length;
-    const correctCount = attempts.filter(a => a.isCorrect).length;
-    const accuracy = total ? Math.round((correctCount / total) * 100) : 0;
-    document.getElementById('resultsSummary').innerHTML = `
-      <div class="stat-card"><div class="stat-val">${score}</div><div class="stat-lbl">Score</div></div>
-      <div class="stat-card"><div class="stat-val">${correctCount}/${total}</div><div class="stat-lbl">Correct</div></div>
-      <div class="stat-card"><div class="stat-val">${accuracy}%</div><div class="stat-lbl">Accuracy</div></div>
-    `;
-    const body = document.getElementById('resultsTableBody');
-    body.innerHTML = '';
-    attempts.forEach((a, i) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${i + 1}</td><td>${a.question}</td><td>${a.userAnswer}</td><td>${a.correctAnswer}</td><td>${a.isCorrect ? 'Correct' : 'Incorrect'}</td>`;
-      body.appendChild(tr);
-    });
-    document.getElementById('resultsCard').classList.remove('hidden');
-  }
-
-  // Student-only master build: Teacher Mode removed
-
-  document.getElementById('exportSelectedHtmlBtn')?.addEventListener('click', () => {
-    const checkedIndices = Array.from(document.querySelectorAll('.q-select-cb:checked')).map(cb => Number(cb.dataset.idx));
-    if (!checkedIndices.length) { alert('Tick at least one question checkbox before exporting.'); return; }
-    const picked = checkedIndices.sort((a, b) => a - b).map(i => config.questions[i]).filter(Boolean);
-    const html = buildStudentOnlyMasterHtml(picked);
-    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'classmiss-multiplication-student-master.html';
-    a.click();
-    URL.revokeObjectURL(url);
-  });
-
-  applyLevelFilter('all');
-</script>
-
-</body></html>
+</body>
+</html>
